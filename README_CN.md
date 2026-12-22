@@ -6,6 +6,8 @@
   <img src="https://img.shields.io/badge/macOS-14%2B-black?style=flat-square" alt="macOS 14+">
 </div>
 
+> 🚧 早期项目，在日常使用中迭代。已在 macOS 27 上用 DJI Mic Mini USB 接收器验证；蓝牙设备、重启、睡眠唤醒尚未验证。暂无正式版本，请用 `make install` 从源码安装。
+
 ## 为什么
 
 很多小设备上的按键，发给电脑的信号并没有用：无线麦克风的配对键发「音量+」，翻页笔发 PageDown，脚踏开关发一个字母。hitap 只改写**这一台设备上的这一个键**，把它变成你真正想要的键；拔插、睡眠唤醒、重启之后都会自动恢复。
@@ -17,7 +19,7 @@
 需要 macOS 14 以上和 Swift 工具链（Xcode 或 Command Line Tools）。
 
 ```bash
-git clone <本仓库> hitap && cd hitap
+git clone https://github.com/HiYcYang/hitap.git && cd hitap
 make install                     # 编译，安装到 ~/.local/bin/hitap，启动后台服务
 hitap list                       # 找到设备 ID
 hitap probe 2ca3:4011            # 按一下按键，复制显示的 "from" 值

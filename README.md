@@ -6,6 +6,8 @@
   <img src="https://img.shields.io/badge/macOS-14%2B-black?style=flat-square" alt="macOS 14+">
 </div>
 
+> 🚧 Early-stage project, built from daily use. Tested with a DJI Mic Mini USB receiver on macOS 27. Bluetooth devices, reboot, and sleep/wake are not yet verified. No release yet: build from source with `make install`.
+
 ## Why
 
 Lots of gadgets have a button that sends something useless to your Mac: a wireless mic's link button sends Volume Up, a presenter sends Page Down, a foot pedal sends a letter. hitap rewrites that one button, on that one device only, into the key you actually want, and keeps it that way across replugging, sleep, and reboots.
@@ -17,7 +19,7 @@ First use case: the link button on a DJI Mic Mini transmitter becomes F5, which 
 Requires macOS 14+ and the Swift toolchain (Xcode or Command Line Tools).
 
 ```bash
-git clone <this repo> hitap && cd hitap
+git clone https://github.com/HiYcYang/hitap.git && cd hitap
 make install                     # builds, installs ~/.local/bin/hitap, starts the LaunchAgent
 hitap list                       # find your device ID
 hitap probe 2ca3:4011            # press the button, copy the "from" value
