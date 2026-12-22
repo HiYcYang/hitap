@@ -6,11 +6,11 @@
   <img src="https://img.shields.io/badge/macOS-14%2B-black?style=flat-square" alt="macOS 14+">
 </div>
 
-> 🚧 Early-stage project, built from daily use. Tested with a DJI Mic Mini USB receiver on macOS 27. Bluetooth devices, reboot, and sleep/wake are not yet verified. No release yet: build from source with `make install`.
+> Early-stage project, built from daily use. Tested with a DJI Mic Mini USB receiver on two Macs running macOS 27. Bluetooth devices and reboot are not yet verified. Build from source with `make install`.
 
 ## Why
 
-Lots of gadgets have a button that sends something useless to your Mac: a wireless mic's link button sends Volume Up, a presenter sends Page Down, a foot pedal sends a letter. hitap rewrites that one button, on that one device only, into the key you actually want, and keeps it that way across replugging, sleep, and reboots.
+Lots of gadgets have a button that sends something useless to your Mac: a wireless mic's link button sends Volume Up, a presenter sends Page Down, a foot pedal sends a letter. hitap rewrites that one button, on that one device only, into the key you actually want, and keeps it that way across replugging and sleep.
 
 First use case: the link button on a DJI Mic Mini transmitter becomes F5, which starts and stops WeType (微信输入法) voice input. Press once to talk, press again to stop.
 
@@ -78,7 +78,9 @@ macOS supports per-device key remapping through the `UserKeyMapping` property on
 |---|---|---|
 | DJI Mic Mini (receiver `2CA3:4011`), transmitter link button | `consumer.volume_up` | 27.0 |
 
-Verified on that setup: USB replug restores the mapping automatically (daemon kept running), config hot reload, rule removal, broken config fallback. Not yet verified: Bluetooth devices, reboot, sleep/wake.
+Verified on that setup: USB replug restores the mapping automatically (daemon kept running), sleep/wake, config hot reload, rule removal, broken config fallback, clean uninstall and reinstall. Not yet verified: Bluetooth devices, reboot.
+
+To bind F5 in an app's shortcut recorder, press the remapped button itself (or fn+F5). By default, F5 alone on a Mac keyboard triggers a system function, not F5.
 
 Quick double presses on the DJI transmitter arrive as one press, and it has no press-and-hold, so it works as a toggle only.
 
