@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "name": "DJI Mic Mini link button → F5 (WeType voice input)",
+      "device": { "vid": "0x2CA3", "pid": "0x4011" },
+      "from": "consumer.volume_up",
+      "to": "key.f5"
+    }
+  ]
+}
