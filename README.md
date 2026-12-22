@@ -76,6 +76,8 @@ macOS supports per-device key remapping through the `UserKeyMapping` property on
 |---|---|---|
 | DJI Mic Mini (receiver `2CA3:4011`), transmitter link button | `consumer.volume_up` | 27.0 |
 
+Verified on that setup: USB replug restores the mapping automatically (daemon kept running), config hot reload, rule removal, broken config fallback. Not yet verified: Bluetooth devices, reboot, sleep/wake.
+
 Quick double presses on the DJI transmitter arrive as one press, and it has no press-and-hold, so it works as a toggle only.
 
 DJI is a trademark of its owner. hitap is an independent project, not affiliated with or endorsed by DJI.

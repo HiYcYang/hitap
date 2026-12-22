@@ -12,12 +12,14 @@ enum HID {
         let product: String
         let transport: String
         let primaryPage: Int
+        /// Keeps the event system client alive as long as the service; property calls crash otherwise.
+        let owner: IOHIDEventSystemClient
     }
 
-    /// Must outlive every IOHIDServiceClient it returns, or property calls crash.
-    private static let system = IOHIDEventSystemClientCreateSimpleClient(kCFAllocatorDefault)
-
+    /// Creates a fresh event system client on every call. A long-lived simple client keeps
+    /// returning services that were unplugged, so writes after a replug would hit a dead service.
     static func services() -> [Service] {
+        let system = IOHIDEventSystemClientCreateSimpleClient(kCFAllocatorDefault)
         guard let list = IOHIDEventSystemClientCopyServices(system) as? [IOHIDServiceClient] else { return [] }
         return list.compactMap { s in
             guard let vid = intProperty(s, kIOHIDVendorIDKey), let pid = intProperty(s, kIOHIDProductIDKey),
@@ -27,7 +29,8 @@ enum HID {
                 device: DeviceKey(vid: UInt32(vid), pid: UInt32(pid)),
                 product: stringProperty(s, kIOHIDProductKey) ?? "",
                 transport: stringProperty(s, kIOHIDTransportKey) ?? "",
-                primaryPage: intProperty(s, kIOHIDPrimaryUsagePageKey) ?? 0
+                primaryPage: intProperty(s, kIOHIDPrimaryUsagePageKey) ?? 0,
+                owner: system
             )
         }
     }
